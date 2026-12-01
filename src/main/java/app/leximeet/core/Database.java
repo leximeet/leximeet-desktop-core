@@ -270,17 +270,7 @@ final class Database implements AutoCloseable {
                 var invalid = sql.executeQuery("PRAGMA foreign_key_check")) {
               if (invalid.next()) throw ApiException.badRequest("备份恢复后存在无效引用");
             }
-            ObjectNode result = Json.MAPPER.createObjectNode().put("restored", true);
-            for (String table :
-                new String[] {"words", "encounters", "desktop_reviews", "desktop_practice_facts"})
-              result.put(
-                  table.equals("desktop_reviews")
-                      ? "reviews"
-                      : table.equals("desktop_practice_facts") ? "practiceFacts" : table,
-                  Sql.first(db, "SELECT COUNT(*) AS count FROM main." + table)
-                      .path("count")
-                      .asLong());
-            return result;
+            return PortableBackup.counts(db).put("restored", true);
           });
     } finally {
       try (Statement sql = connection.createStatement()) {

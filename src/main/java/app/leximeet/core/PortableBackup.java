@@ -73,7 +73,7 @@ final class PortableBackup {
   }
 
   // 文件必须是本版 Core 生成的同构 SQLite，而不是任意 SQLite 数据库。 结构、约束与关键领域上限均在修改临时副本及原库之前检查。
-  static void validate(Connection current, Path file) throws Exception {
+  static ObjectNode validate(Connection current, Path file) throws Exception {
     if (Files.isSymbolicLink(file) || !Files.isRegularFile(file) || Files.size(file) > MAX_BYTES)
       throw ApiException.badRequest("备份文件不存在、不是普通文件或超过 2 GiB");
     try (InputStream input = Files.newInputStream(file)) {
@@ -149,11 +149,29 @@ final class PortableBackup {
       } catch (Exception error) {
         throw ApiException.badRequest("备份中的设置或采集规则无效");
       }
+      return counts(copy);
     } catch (ApiException error) {
       throw error;
     } catch (Exception error) {
       throw ApiException.badRequest("备份文件无法读取或完整性检查失败");
     }
+  }
+
+  static ObjectNode counts(Connection db) throws Exception {
+    return Sql.first(
+        db,
+        "SELECT (SELECT count(*) FROM main.words) AS words, "
+            + "(SELECT count(*) FROM main.encounters) AS encounters, "
+            + "(SELECT count(*) FROM main.desktop_reviews) AS reviews, "
+            + "(SELECT count(*) FROM main.desktop_practice_facts) AS practiceFacts");
+  }
+
+  static String digest(Path file) throws Exception {
+    var hash = java.security.MessageDigest.getInstance("SHA-256");
+    try (var input = new java.security.DigestInputStream(Files.newInputStream(file), hash)) {
+      input.transferTo(OutputStream.nullOutputStream());
+    }
+    return java.util.HexFormat.of().formatHex(hash.digest());
   }
 
   private static Path privateDirectory() throws IOException {
