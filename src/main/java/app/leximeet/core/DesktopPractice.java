@@ -74,7 +74,7 @@ final class DesktopPractice {
         for (JsonNode option : question.path("options"))
           if (option.path("id").asText().equals(selected)) offered = true;
         if (!offered) throw ApiException.badRequest("请选择本题提供的释义");
-        correct = selected.equals(requested);
+        correct = selected.equals(question.path("correctChoiceId").asText(requested));
         evidence.put("choiceId", selected).set("options", question.path("options"));
       } else {
         String answer =

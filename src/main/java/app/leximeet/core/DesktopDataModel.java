@@ -382,7 +382,7 @@ final class DesktopDataModel {
   }
 
   String release(Connection db) throws Exception {
-    return lexicon.metadata(db).path("version").asText("0.0.3");
+    return lexicon.metadata(db).path("version").asText("0.0.5");
   }
 
   ObjectNode goal(Connection db, String id) throws Exception {

@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>app.leximeet</groupId>
   <artifactId>leximeet-core</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <name>LexiMeet Desktop Core</name>
   <description>词遇桌面的本机学习与资料事务核心，使用 JDK 21、SQLite 和 FSRS-6。</description>
   <url>https://github.com/leximeet/leximeet-desktop-core</url>

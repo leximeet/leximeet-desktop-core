@@ -84,6 +84,7 @@ final class DesktopReminderPractice {
                 .put("expiresAt", clock.instant().plusSeconds(1800).toString())
                 .put("questionId", frozen.path("questionId").asText());
         question.set("options", frozen.path("options"));
+        if (frozen.hasNonNull("prompt")) question.set("prompt", frozen.get("prompt"));
         if (mode.equals("cloze")) question.set("context", frozen.path("context"));
         String canonical = words.materialize(db, id, false);
         question.put("wordId", canonical);

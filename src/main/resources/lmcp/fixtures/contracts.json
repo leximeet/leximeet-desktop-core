@@ -12,8 +12,8 @@
         "apiMajor": 1,
         "minApiVersion": "1.0.0",
         "connectionId": "11111111-1111-4111-8111-111111111111",
-        "contractVersion": "1.0.0",
-        "contractDigest": "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+        "contractVersion": "1.1.0",
+        "contractDigest": "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
         "clientKind": "browser",
         "requiredCapabilities": [
           "lmcp.connection/1",
@@ -71,8 +71,8 @@
           "host.registration/1"
         ],
         "connectionId": "11111111-1111-4111-8111-111111111111",
-        "contractVersion": "1.0.0",
-        "contractDigest": "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+        "contractVersion": "1.1.0",
+        "contractDigest": "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
         "displayName": "词遇 Desktop"
       }
     }
@@ -90,8 +90,8 @@
         "apiMajor": 1,
         "minApiVersion": "1.0.0",
         "connectionId": "11111111-1111-4111-8111-111111111111",
-        "contractVersion": "1.0.0",
-        "contractDigest": "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+        "contractVersion": "1.1.0",
+        "contractDigest": "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
         "clientKind": "browser",
         "requiredCapabilities": [
           "lmcp.connection/1",
@@ -2758,8 +2758,8 @@
         "apiMajor": 1,
         "minApiVersion": "1.0.0",
         "connectionId": "11111111-1111-4111-8111-111111111111",
-        "contractVersion": "1.0.0",
-        "contractDigest": "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+        "contractVersion": "1.1.0",
+        "contractDigest": "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
         "clientKind": "browser",
         "requiredCapabilities": [
           "lmcp.connection/1",
@@ -3579,6 +3579,1952 @@
           "asOf": "2026-10-03T00:00:00.000Z"
         },
         "refreshAfterMs": 30000
+      }
+    }
+  },
+  {
+    "name": "getPublicEntry-0.0.5-cancel",
+    "schema": "Response",
+    "valid": true,
+    "value": {
+      "apiVersion": "1.0.0",
+      "requestId": "11111111-1111-4111-8111-111111111111",
+      "connectionId": "11111111-1111-4111-8111-111111111111",
+      "method": "getPublicEntry",
+      "ok": true,
+      "result": {
+        "entry": {
+          "audio_ids": [],
+          "audit_status": "aligned",
+          "base_entry_schema": "leximeet.entry.v1",
+          "definition_language": "zh-Hans",
+          "ecdict": {
+            "en_fallback": "v. postpone indefinitely or annul something that was scheduled\\nv. make up for\\nv. declare null and void; make ineffective\\nv. make invalid for use",
+            "exam_tags": [
+              {
+                "code": "zk",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "gk",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "cet4",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "cet6",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "ky",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "toefl",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "ielts",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              }
+            ],
+            "frequency_ranks": {
+              "bnc": 3183,
+              "frq": 3915
+            },
+            "legacy_phonetic": "'kænsәl",
+            "source_fields": {
+              "collins": "3",
+              "exchange": "d:cancelled/p:cancelled/i:cancelling/3:cancels",
+              "oxford": "1"
+            },
+            "zh_fallback": "n. 取消, 撤消, 盖销(邮票)\\nvt. 取消, 删去, 抵销, 盖销\\nvi. 相互抵销\\n[计] 作废"
+          },
+          "entry_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c",
+          "forms": [
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "plural"
+              ],
+              "text": "Cancels"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "plural"
+              ],
+              "text": "cancels"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "present",
+                "singular",
+                "third-person"
+              ],
+              "text": "cancels"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "US",
+                "participle",
+                "present"
+              ],
+              "text": "canceling"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "UK",
+                "participle",
+                "present"
+              ],
+              "text": "cancelling"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "US",
+                "participle",
+                "past"
+              ],
+              "text": "canceled"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "US",
+                "past"
+              ],
+              "text": "canceled"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "UK",
+                "participle",
+                "past"
+              ],
+              "text": "cancelled"
+            },
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "UK",
+                "past"
+              ],
+              "text": "cancelled"
+            }
+          ],
+          "headword": "cancel",
+          "headword_language": "en",
+          "headword_summary_zh": "“cancel”主要表示取消、作废或划掉，也可表示抵消、停止节目，以及现代语境中停止支持某人；它还可以是一个姓氏。",
+          "learning": {
+            "audio": {
+              "alternate_candidates": [],
+              "offline_index_entry_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c"
+            },
+            "collections": [
+              {
+                "catalog_id": "book:qwerty:CET4_T",
+                "category": "exam",
+                "match_method": "exact",
+                "position": 1,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:CET4_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "取消， 撤销； 删去"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:CET6_T",
+                "category": "exam",
+                "match_method": "exact",
+                "position": 1,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:CET6_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "取消， 撤销， 删去 (vt.)"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:IELTS_3_T",
+                "category": "exam",
+                "match_method": "exact",
+                "position": 1,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:IELTS_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "取消， 废除； 抵消， 对消； 删去， 划掉"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:KaoYan_3_T",
+                "category": "exam",
+                "match_method": "exact",
+                "position": 1,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:KaoYan_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "相互抵消",
+                    "取消；删去， 划掉； 把…作废"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:TOEFL_3_T",
+                "category": "exam",
+                "match_method": "exact",
+                "position": 1,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:TOEFL_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "取消， 废除； 删去， 删除； 抵消"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:itVocabulary",
+                "category": "subject",
+                "match_method": "exact",
+                "position": 248,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:itVocabulary",
+                "source_payload": {
+                  "glosses_zh": [
+                    "v.删除，取消，作废"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": "ˈkænsəl",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "'kænsl",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "cancel"
+                }
+              },
+              {
+                "catalog_id": "exam:ecdict:cet4",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 2166,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:cet6",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 2107,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:gk",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 2412,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:ielts",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 1825,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:ky",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 2212,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:toefl",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 1582,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:zk",
+                "category": "exam",
+                "match_method": "source-tag",
+                "position": 1346,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              }
+            ],
+            "illustrations": [],
+            "lexical": {
+              "antonyms": [],
+              "phrases": [],
+              "related_words": [],
+              "synonyms": []
+            },
+            "mnemonics": [
+              {
+                "content": "**分析词义**  \n\"Cancel\"是一个动词，它表示终止，取消，或者把一些事务算作无效，在使用时主要描述取消预定的事项或者是删除计划。\n\n  \n\n**列举例句**\n\n  \n\n1.  I had to cancel my appointment because of the urgent meeting.（因为紧急会议，我不得不取消我的约会。）\n2.  The flight was cancelled due to bad weather.（因为天气不好，航班被取消了。）\n3.  Be sure to cancel the subscription before the free trial ends. （在免费试用期结束之前，一定要取消订阅。）\n\n  \n\n**词根分析**  \n\"Cancel\"源自拉丁词\"cancelli\"，意为\"屏障，栏杆\"，形象地表示给计划画上叉状的撤销表示。\n\n  \n\n**词缀分析**  \n\"Cancel\"没有词缀，是一个单纯的词根。\n\n  \n\n**发展历史和文化背景**  \n在欧美文化中，\"cancel\"多用于取消预定的活动或者是废除规划，同时也存在一种“取消文化”，这是一种在互联网社区中，对于他人的不当言论行为进行谴责和抵制的行为。\n\n  \n\n**单词变形**  \nCancel 的第三人称单数形式为 \"cancels\"，过去式和过去分词形式为 \"cancelled\"或 \"canceled\"，现在分词形式为\"cancelling\" 或 \"canceling\"。该词标准的名词形式为\"cancelation\"或\"cancellation\"，意为\"取消\"之意。\n\n  \n\n**记忆辅助**  \n为了记住 \"cancel\"，你可以想象在事件周围画一个大叉，就像取消了一样。\n\n  \n\n**小故事**  \n\"When Sarah saw the rain pouring outdoors, she picked up her phone, dialling to cancel the picnic.\"  \n（当萨拉看到外面倾盆大雨时，她拿起电话，拨号取消野餐。）",
+                "format": "markdown",
+                "kind": "learning-article",
+                "provenance": {
+                  "source_commit": "8c9b050",
+                  "source_file_sha256": "51bc73affec742690d9683f282f8944e7a191e94592ca9c7c2a317e5f92fb5d0",
+                  "source_word": "cancel"
+                },
+                "review_status": "ai-unreviewed",
+                "source": "DictionaryByGPT4:8c9b050"
+              },
+              {
+                "content": "核心画面是用线把东西划掉：原来的安排被划掉，就变成“取消”或“作废”；邮票被划掉后不能再用，两个相反因素互相划掉就是“抵消”；在现代网络语境中，把一个人从支持名单上划掉，就引申为停止支持或不再邀请。",
+                "format": "plain",
+                "kind": "memory-hook",
+                "provenance": {
+                  "source_entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                  "source_field": "memory_hook_zh"
+                },
+                "review_status": "source-published",
+                "source": "open-dictionary:v2.0"
+              }
+            ],
+            "practice": {
+              "attested_examples": [],
+              "questions": [
+                {
+                  "answer": {
+                    "choice_ids": [
+                      "C"
+                    ],
+                    "explanation_zh": "在本词条中，cancel 表示「取消；使作废」。",
+                    "text": "取消；使作废"
+                  },
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "使达到最大"
+                    },
+                    {
+                      "id": "B",
+                      "text": "缩短时间或内容"
+                    },
+                    {
+                      "id": "C",
+                      "text": "取消；使作废"
+                    },
+                    {
+                      "id": "D",
+                      "text": "招致并承担"
+                    }
+                  ],
+                  "kind": "meaning_choice",
+                  "prompt": "「cancel」的哪一项释义正确？",
+                  "provenance": {
+                    "field": "senses.short_gloss",
+                    "sense_id": "17ac710d-b054-54a7-b3fd-8745fcbdfee7"
+                  },
+                  "question_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c:meaning_choice",
+                  "review_status": "unreviewed",
+                  "source": "leximeet:practice-rules-v1"
+                },
+                {
+                  "answer": {
+                    "choice_ids": [
+                      "A"
+                    ],
+                    "explanation_zh": "顾客已经不想要这份订单，并要求退款，所以要取消订单。confirm 是确认，ship 是发货，renew 是续订。",
+                    "text": "cancel"
+                  },
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "cancel"
+                    },
+                    {
+                      "id": "B",
+                      "text": "confirm"
+                    },
+                    {
+                      "id": "C",
+                      "text": "ship"
+                    },
+                    {
+                      "id": "D",
+                      "text": "renew"
+                    }
+                  ],
+                  "kind": "context_cloze",
+                  "prompt": "The customer no longer wants the order. Please ____ it and refund the payment.",
+                  "provenance": {
+                    "field": "editorial"
+                  },
+                  "question_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c:context_cloze",
+                  "review_status": "unreviewed",
+                  "source": "leximeet:practice-editorial-v1"
+                },
+                {
+                  "answer": {
+                    "choice_ids": [
+                      "A"
+                    ],
+                    "explanation_zh": "cancelling 可以作 cancel 的动词现在分词。",
+                    "text": "cancelling"
+                  },
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "cancelling"
+                    },
+                    {
+                      "id": "B",
+                      "text": "cancel"
+                    },
+                    {
+                      "id": "C",
+                      "text": "cancelled"
+                    },
+                    {
+                      "id": "D",
+                      "text": "cancels"
+                    }
+                  ],
+                  "kind": "form_choice",
+                  "prompt": "以下哪一项可以作「cancel」的动词现在分词？",
+                  "provenance": {
+                    "exchange_code": "i",
+                    "field": "ecdict.source_fields.exchange"
+                  },
+                  "question_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c:form_choice",
+                  "review_status": "unreviewed",
+                  "source": "leximeet:practice-rules-v1"
+                }
+              ]
+            },
+            "pronunciation_hint_zh": {
+              "pronunciation_index": 4,
+              "source": "cmudict",
+              "stress": [
+                1
+              ],
+              "text": "坎·瑟尔"
+            },
+            "schema_version": "leximeet.learning-card.v1",
+            "source_signals": []
+          },
+          "lookup_key": "cancel",
+          "memory_hook_zh": "核心画面是用线把东西划掉：原来的安排被划掉，就变成“取消”或“作废”；邮票被划掉后不能再用，两个相反因素互相划掉就是“抵消”；在现代网络语境中，把一个人从支持名单上划掉，就引申为停止支持或不再邀请。",
+          "origin": "curated",
+          "pronunciations": [
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": null,
+              "source": "open-dictionary:v2.0",
+              "tags": [],
+              "text": "/ˈkæn.sl̩/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": null,
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [],
+              "text": "[ˈkɛən.sl̩ ~ ˈkeən.sl̩]"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "verb",
+              "region": null,
+              "source": "open-dictionary:v2.0",
+              "tags": [],
+              "text": "/ˈkæn.sl̩/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "verb",
+              "region": null,
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [],
+              "text": "[ˈkɛən.sl̩ ~ ˈkeən.sl̩]"
+            },
+            {
+              "etymology_id": null,
+              "notation": "ARPABET",
+              "pos": null,
+              "region": "en-US",
+              "source": "cmudict:74790861",
+              "tags": [],
+              "text": "K AE1 N S AH0 L"
+            }
+          ],
+          "schema_version": "leximeet.entry.v2",
+          "senses": [
+            {
+              "display_order": 8,
+              "english_gloss": "A surname.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et2",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Dr. Cancel will meet you after lunch.",
+                  "translation": "Cancel 医生午饭后会见你。"
+                }
+              ],
+              "labels": [],
+              "learner_explanation_zh": "“Cancel”也可以是英语姓氏，此时指姓 Cancel 的人或家族，与动词“取消”无关。",
+              "pos": "name",
+              "priority": "common",
+              "sense_id": "b3e45abf-8054-539f-a516-a7919fe4ead3",
+              "short_gloss": "姓氏",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et2",
+                "group_index": 0,
+                "pos": "name",
+                "sense_id": "s1",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“Mr. Cancel”或“Dr. Cancel”，也可以说“the Cancel family”。作为姓氏时首字母通常大写，不能根据上下文擅自译成“取消”。"
+            },
+            {
+              "display_order": 0,
+              "english_gloss": "A cancellation.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "The airline sent us a notice about the cancel of the flight.",
+                  "translation": "航空公司给我们发了航班取消通知。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "US",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指一次取消，尤其是美式英语中对原定安排、服务或交易的取消。它把原本要发生或有效的事情划掉，使其不再继续。",
+              "pos": "noun",
+              "priority": "core",
+              "sense_id": "9b9433bd-8294-5428-a224-d57cab679cf9",
+              "short_gloss": "取消",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 1,
+                "pos": "noun",
+                "sense_id": "s1",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“a cancel”或“the cancel of + 名词”，但普通会话中通常说“a cancellation”。这是美国用法标记，正式写作和跨地区表达优先使用“cancellation”。"
+            },
+            {
+              "display_order": 9,
+              "english_gloss": "An enclosure; a boundary; a limit.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [
+                {
+                  "code": "obsolete",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "这是过时用法，指把空间围住的界限或范围，可以理解为把某物划在边界之内。",
+              "pos": "noun",
+              "priority": "rare",
+              "sense_id": "d6b47d29-4f48-5e3e-bca5-9f70792a78a2",
+              "short_gloss": "界限；边界",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 1,
+                "pos": "noun",
+                "sense_id": "s2",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "通常只会在古旧文学或历史文本中见到“the cancels of ...”一类结构。现代英语中不要用它表示一般的“界限”，应改用“boundary”或“limit”。"
+            },
+            {
+              "display_order": 3,
+              "english_gloss": "The suppression on striking out of matter in type, or of a printed page or pages.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "The editor marked the final paragraph as a cancel before printing.",
+                  "translation": "编辑在印刷前把最后一段标为删去内容。"
+                }
+              ],
+              "labels": [],
+              "learner_explanation_zh": "在出版或印刷中，指排版时被划掉、删去而不再印出的文字或页面内容。这个意思仍保留“把内容划掉”的核心画面。",
+              "pos": "noun",
+              "priority": "common",
+              "sense_id": "15811c96-caa2-53ee-8d14-0823f52cf0d5",
+              "short_gloss": "印刷中删去的内容",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 1,
+                "pos": "noun",
+                "sense_id": "s3",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "media",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "printing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "publishing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常见于印刷、出版语境，通常和“printing”“type”或“matter”搭配。它不是普通读者日常所说的“取消”，在一般对话中应使用“deletion”或直接说明被删去的内容。"
+            },
+            {
+              "display_order": 10,
+              "english_gloss": "The page thus suppressed.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [],
+              "learner_explanation_zh": "指出版物中已经被压下、不再使用的那一页或几页，是印刷术语中的具体对象。",
+              "pos": "noun",
+              "priority": "rare",
+              "sense_id": "ed31b3be-d843-570f-b678-2fc6198c0a34",
+              "short_gloss": "被删去的页面",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 1,
+                "pos": "noun",
+                "sense_id": "s4",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "media",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "printing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "publishing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "只用于出版和印刷领域，通常和“page”或“pages”连用。不要把它理解为普通的“取消页面”，它指的是已经被删掉的印刷页。"
+            },
+            {
+              "display_order": 11,
+              "english_gloss": "The page that replaces it.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [],
+              "learner_explanation_zh": "指用来替代被删去页面的新页面，仍属于出版印刷中的专业术语。",
+              "pos": "noun",
+              "priority": "rare",
+              "sense_id": "89f2f0e2-27e6-5c68-a21f-d4e1562de757",
+              "short_gloss": "替换页",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 1,
+                "pos": "noun",
+                "sense_id": "s5",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "media",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "printing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "publishing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "通常出现在编辑、校样或出版流程中，与被删页面相对使用。日常英语中应直接说“replacement page”，不要依靠这个专业名词表达普通的替换。"
+            },
+            {
+              "display_order": 1,
+              "english_gloss": "To cross out something with lines etc.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Please cancel the last item on the list.",
+                  "translation": "请把清单上的最后一项划掉。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指用线或其他标记把文字、符号或内容划掉，使它看起来不再有效或不应保留。其他许多意思都可以看作从这个“划掉”动作发展而来。",
+              "pos": "verb",
+              "priority": "core",
+              "sense_id": "007b87e0-abee-5014-9e94-faf5a46803ef",
+              "short_gloss": "划掉",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s1",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“cancel + 文字、名字、条目”或“cancel something out”。这里强调在内容上作出划除标记，不等于从设备或文件中彻底删除。不要把“划掉”误译成只表示物理擦除的动词。"
+            },
+            {
+              "display_order": 2,
+              "english_gloss": "To invalidate or annul something.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "We had to cancel the picnic because of the rain.",
+                  "translation": "因为下雨，我们不得不取消野餐。"
+                },
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "I cancelled my hotel reservation yesterday.",
+                  "translation": "我昨天取消了酒店预订。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指让原定的活动、订单、预约、合同或计划不再进行或不再有效。这是现代英语中最常见、最需要优先掌握的意思。",
+              "pos": "verb",
+              "priority": "core",
+              "sense_id": "17ac710d-b054-54a7-b3fd-8745fcbdfee7",
+              "short_gloss": "取消；使作废",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s2",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“cancel + 活动、订单、预约”以及“cancel something because of + 原因”。它通常直接接宾语，不说“cancel to something”；取消别人安排时注意主语和对象的关系。过去式可写“cancelled”或“canceled”，应按所遵循的英语变体保持一致。"
+            },
+            {
+              "display_order": 4,
+              "english_gloss": "To mark something (such as a used postage stamp) so that it can't be reused.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "The clerk cancelled the stamp before putting the letter in the bag.",
+                  "translation": "职员在把信放进袋子前盖销了邮票。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指在已使用的邮票或邮件上作出盖销标记，表示它已经用过，不能再次使用。这里仍是用标记把对象“划掉”，只是目的变成防止重复使用。",
+              "pos": "verb",
+              "priority": "common",
+              "sense_id": "e51ad90a-295b-55bb-9091-1b4c7e80a06c",
+              "short_gloss": "盖销；使邮票不能再用",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s3",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“cancel + stamp”或“cancel + mail”，也可说“have a stamp cancelled”。这是邮政语境中的具体用法，不能泛指取消一封邮件或取消寄信。"
+            },
+            {
+              "display_order": 5,
+              "english_gloss": "To offset or equalize something.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "The extra income cancelled out the cost of the repair.",
+                  "translation": "额外收入抵消了维修费用。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指两个影响相反的因素互相抵掉，使最后的效果减少或归零。它把“双方都被划掉、谁也不留下影响”的画面延伸到了抽象关系。",
+              "pos": "verb",
+              "priority": "common",
+              "sense_id": "520d4376-58c1-593d-bde5-d50845021270",
+              "short_gloss": "抵消；抵平",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s4",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“cancel out + 名词”或“名词 + cancel each other out”。它强调效果相互抵消，不一定表示把对象删除；不要把“cancel out”只理解成取消一项安排。"
+            },
+            {
+              "display_order": 12,
+              "english_gloss": "To remove a common factor from both the numerator and denominator of a fraction, or from both sides of an equation.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "在数学或科学中，指从分子和分母，或等式两边，约去相同的因子，使表达式化简。它是“相同部分互相抵消”的专业延伸。",
+              "pos": "verb",
+              "priority": "rare",
+              "sense_id": "8a2bfdc1-59dd-5f57-863e-e35551304dbf",
+              "short_gloss": "约去公因子",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s5",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "mathematics",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "sciences",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常见结构是“cancel a common factor”或“cancel on both sides of the equation”。只能约去确实是公因子的部分，不能把相加的项随意约掉。这个用法限于数学和相关科学说明。"
+            },
+            {
+              "display_order": 6,
+              "english_gloss": "To stop production of a programme.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "The network cancelled the show after its second season.",
+                  "translation": "电视台在该节目播出第二季后停播了它。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "指停止制作或播出一个节目，通常意味着该节目不再按原计划继续。它是“把节目从计划中划掉”的媒体用法。",
+              "pos": "verb",
+              "priority": "common",
+              "sense_id": "ffa9f97c-adf3-590d-b716-5c68600ae2bf",
+              "short_gloss": "停播；取消制作",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s6",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "media",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常见结构是“cancel a show/programme”或“a show was cancelled”。这里的宾语通常是节目、系列或制作项目，不是某一集的观看行为；英式英语常写“programme”。"
+            },
+            {
+              "display_order": 13,
+              "english_gloss": "To suppress or omit; to strike out, as matter in type.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [
+                {
+                  "code": "dated",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "在较旧的出版或印刷语境中，指把排版材料或印刷内容删掉、不让它出现在成品中。",
+              "pos": "verb",
+              "priority": "rare",
+              "sense_id": "110d1d4f-15e1-572d-851c-87d894b07a1f",
+              "short_gloss": "删去；压下印刷内容",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s7",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "media",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "printing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "publishing",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常见结构是“cancel matter in type”或“cancel a passage”。这是过时或较旧的专业用法，现代写作通常使用“delete”“omit”或“strike out”。"
+            },
+            {
+              "display_order": 14,
+              "english_gloss": "To shut out, as with a railing or with latticework; to exclude.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [
+                {
+                  "code": "obsolete",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "这是过时用法，指像用栏杆或格子一样把某物隔在外面，或把某人排除出去。",
+              "pos": "verb",
+              "priority": "rare",
+              "sense_id": "25b1482d-9dd2-5233-a82e-5c7b9b1b7ac6",
+              "short_gloss": "隔开；排除",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s8",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "通常只在古旧文本中见到“cancel someone from ...”一类结构。现代英语中不要用它表示一般的“排除”，应使用“exclude”“shut out”或更具体的表达。"
+            },
+            {
+              "display_order": 15,
+              "english_gloss": "To kill.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [],
+              "labels": [
+                {
+                  "code": "slang",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "俚语中可夸张或直接地表示杀死某人，但这不是中性或正式的普通用法。",
+              "pos": "verb",
+              "priority": "rare",
+              "sense_id": "860a07da-ad3d-5846-a444-23d5cc0a6672",
+              "short_gloss": "杀死",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s9",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见于俚语、网络内容或虚构作品，语气可能带有威胁性或黑色幽默。不要在正式交流中使用，也不要把普通的“取消某事”误解成这个意思。"
+            },
+            {
+              "display_order": 7,
+              "english_gloss": "To cease to provide financial or moral support to (someone deemed unacceptable); to disinvite. Compare cancel culture.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "After the offensive comments, the company cancelled the speaker.",
+                  "translation": "那名演讲者发表冒犯性言论后，公司取消了对他的支持并撤回了邀请。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "neologism",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "transitive",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "在现代网络和社会讨论中，指因某人被认为不可接受而停止给他支持、取消邀请或公开与其划清界限。它把人从支持名单上“划掉”，比普通的“取消活动”更涉及社会立场。",
+              "pos": "verb",
+              "priority": "common",
+              "sense_id": "d5103448-0c8b-5f67-a27b-c1c3a2b81907",
+              "short_gloss": "停止支持；取消邀请",
+              "source_ref": {
+                "entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+                "etymology_id": "et1",
+                "group_index": 2,
+                "pos": "verb",
+                "sense_id": "s10",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [],
+              "usage_note_zh": "常见结构是“cancel + 人”或“be canceled”，也常见“cancel culture”。这个词在网络和媒体语境中常带批评色彩，不能把所有停止联系都叫作“cancel”；涉及正式解约或撤销资格时应使用更准确的正式动词。"
+            }
+          ],
+          "source_entry_id": "ba107130-937d-58a1-b0f6-4b11fd3806fa",
+          "study_notes_zh": [
+            "先掌握“取消安排、订单或活动”和“把文字划掉”这两个核心意思，再学习“抵消”和网络语境中的“停止支持”。",
+            "不要把它只理解成“删除”：它常强调让安排失效、使对象不能继续使用，或公开停止支持。"
+          ]
+        },
+        "release": "0.0.5",
+        "edition": "core-text",
+        "releaseSha256": "c69eb80f44e8d8b00710cce3ac4de26d3eaf79cd2a2f6c92d63d06cc53402505"
+      }
+    }
+  },
+  {
+    "name": "getPublicEntry-invalid-stress",
+    "schema": "Response",
+    "valid": false,
+    "value": {
+      "apiVersion": "1.0.0",
+      "requestId": "11111111-1111-4111-8111-111111111111",
+      "connectionId": "11111111-1111-4111-8111-111111111111",
+      "method": "getPublicEntry",
+      "ok": true,
+      "result": {
+        "release": "0.0.3",
+        "entry": {
+          "audio_ids": [],
+          "audit_status": "aligned",
+          "base_entry_schema": "leximeet.entry.v1",
+          "definition_language": "zh-Hans",
+          "ecdict": {
+            "en_fallback": "n. synthesis of compounds with the aid of radiant energy (especially in plants)",
+            "exam_tags": [
+              {
+                "code": "toefl",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "gre",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              }
+            ],
+            "frequency_ranks": {
+              "bnc": 17561,
+              "frq": 17755
+            },
+            "legacy_phonetic": ".fәutәu'sinθәsis",
+            "source_fields": {},
+            "zh_fallback": "n. 光合作用\\n[化] 光合作用"
+          },
+          "entry_id": "7fb01ea7-0fab-5cc5-8723-d902d6a16c99",
+          "forms": [
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "plural"
+              ],
+              "text": "photosyntheses"
+            }
+          ],
+          "headword": "photosynthesis",
+          "headword_language": "en",
+          "headword_summary_zh": "光合作用：植物和其他能利用光能的生物把光能转化为化学能，并通常用来合成有机物的过程。",
+          "learning": {
+            "audio": {
+              "alternate_candidates": [],
+              "offline_index_entry_id": "7fb01ea7-0fab-5cc5-8723-d902d6a16c99"
+            },
+            "collections": [
+              {
+                "catalog_id": "book:qwerty:GMAT_3_T",
+                "category": "exam",
+                "position": 1389,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:GMAT_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:GRE_3_T",
+                "category": "exam",
+                "position": 2356,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:GRE_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:SAT_3_T",
+                "category": "exam",
+                "position": 3251,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:SAT_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfəutəu'sinθəsis",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:TOEFL_3_T",
+                "category": "exam",
+                "position": 3100,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:TOEFL_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "exam:ecdict:gre",
+                "category": "exam",
+                "position": 4555,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:toefl",
+                "category": "exam",
+                "position": 5742,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "subject:topic:biology",
+                "category": "subject",
+                "position": 901,
+                "sense_ids": [
+                  "b9ceed6e-5efd-568b-84a8-f6325da61a6f"
+                ],
+                "source": "open-dictionary:v2.0",
+                "source_payload": {}
+              }
+            ],
+            "illustrations": [],
+            "lexical": {
+              "antonyms": [],
+              "phrases": [],
+              "related_words": [],
+              "synonyms": []
+            },
+            "mnemonics": [
+              {
+                "content": "把植物想成一座靠阳光供电的工厂：它先接收光能，再把这种能量“存”进化学物质中，于是光能转成化学能，这整个过程就是光合作用。",
+                "format": "plain",
+                "kind": "memory-hook",
+                "provenance": {
+                  "source_entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+                  "source_field": "memory_hook_zh"
+                },
+                "review_status": "source-published",
+                "source": "open-dictionary:v2.0"
+              }
+            ],
+            "practice": {
+              "attested_examples": [],
+              "questions": []
+            },
+            "schema_version": "leximeet.learning-card.v1",
+            "source_signals": [],
+            "pronunciation_hint_zh": {
+              "text": "艾",
+              "source": "editorial",
+              "stress": [
+                0
+              ]
+            }
+          },
+          "lookup_key": "photosynthesis",
+          "memory_hook_zh": "把植物想成一座靠阳光供电的工厂：它先接收光能，再把这种能量“存”进化学物质中，于是光能转成化学能，这整个过程就是光合作用。",
+          "origin": "curated",
+          "pronunciations": [
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-US",
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "US"
+              ],
+              "text": "/ˌfoʊ.toʊˈsɪn.θə.sɪs/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-GB",
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "UK"
+              ],
+              "text": "/ˌfəʊ.təʊˈsɪn.θə.sɪs/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-GB",
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [
+                "UK"
+              ],
+              "text": "[ˌfəʊ.tʰəʊˈsɪn̪.θə.sɪs]"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-US",
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [
+                "US"
+              ],
+              "text": "[ˌfŏʊ.ɾoʊˈsɪn̪.θə.sɪs]"
+            },
+            {
+              "etymology_id": null,
+              "notation": "ARPABET",
+              "pos": null,
+              "region": "en-US",
+              "source": "cmudict:74790861",
+              "tags": [],
+              "text": "F OW2 T OW0 S IH1 N TH AH0 S IH0 S"
+            }
+          ],
+          "schema_version": "leximeet.entry.v2",
+          "senses": [
+            {
+              "display_order": 0,
+              "english_gloss": "Any process by which plants and other photoautotrophs convert light energy into chemical energy.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Plants use sunlight for photosynthesis.",
+                  "translation": "植物利用阳光进行光合作用。"
+                },
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Photosynthesis converts light energy into chemical energy.",
+                  "translation": "光合作用把光能转化为化学能。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "uncountable",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "usually",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "植物和其他能利用光能的生物把光能转化为化学能的过程。可以把它想成植物用阳光给自己“充能”，并把能量存进有机物中。",
+              "pos": "noun",
+              "priority": "core",
+              "sense_id": "b9ceed6e-5efd-568b-84a8-f6325da61a6f",
+              "short_gloss": "光能转化为化学能的过程",
+              "source_ref": {
+                "entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+                "etymology_id": "et1",
+                "group_index": 0,
+                "pos": "noun",
+                "sense_id": "s1",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "biochemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "biology",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "chemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "microbiology",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "natural-sciences",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "organic-chemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "physical-sciences",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常用“植物进行光合作用”“通过光合作用制造……”“光合作用需要……”。它通常指一个过程，作不可数名词使用，不要随意加复数词尾。说明具体机制时，常把光、水、二氧化碳、氧气或糖放在它前后作搭配。"
+            }
+          ],
+          "source_entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+          "study_notes_zh": [
+            "先记住“阳光驱动的能量储存”这一核心画面，再补充二氧化碳、水、糖和氧气等具体内容。不要把光合作用误解成植物的“呼吸”；呼吸作用是另一种能量过程。"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "getPublicEntry-invalid-answer",
+    "schema": "Response",
+    "valid": false,
+    "value": {
+      "apiVersion": "1.0.0",
+      "requestId": "11111111-1111-4111-8111-111111111111",
+      "connectionId": "11111111-1111-4111-8111-111111111111",
+      "method": "getPublicEntry",
+      "ok": true,
+      "result": {
+        "release": "0.0.3",
+        "entry": {
+          "audio_ids": [],
+          "audit_status": "aligned",
+          "base_entry_schema": "leximeet.entry.v1",
+          "definition_language": "zh-Hans",
+          "ecdict": {
+            "en_fallback": "n. synthesis of compounds with the aid of radiant energy (especially in plants)",
+            "exam_tags": [
+              {
+                "code": "toefl",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              },
+              {
+                "code": "gre",
+                "scope": "entry",
+                "source": "ecdict:bc015ed2",
+                "status": "source-asserted"
+              }
+            ],
+            "frequency_ranks": {
+              "bnc": 17561,
+              "frq": 17755
+            },
+            "legacy_phonetic": ".fәutәu'sinθәsis",
+            "source_fields": {},
+            "zh_fallback": "n. 光合作用\\n[化] 光合作用"
+          },
+          "entry_id": "7fb01ea7-0fab-5cc5-8723-d902d6a16c99",
+          "forms": [
+            {
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "plural"
+              ],
+              "text": "photosyntheses"
+            }
+          ],
+          "headword": "photosynthesis",
+          "headword_language": "en",
+          "headword_summary_zh": "光合作用：植物和其他能利用光能的生物把光能转化为化学能，并通常用来合成有机物的过程。",
+          "learning": {
+            "audio": {
+              "alternate_candidates": [],
+              "offline_index_entry_id": "7fb01ea7-0fab-5cc5-8723-d902d6a16c99"
+            },
+            "collections": [
+              {
+                "catalog_id": "book:qwerty:GMAT_3_T",
+                "category": "exam",
+                "position": 1389,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:GMAT_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:GRE_3_T",
+                "category": "exam",
+                "position": 2356,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:GRE_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:SAT_3_T",
+                "category": "exam",
+                "position": 3251,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:SAT_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfəutəu'sinθəsis",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "book:qwerty:TOEFL_3_T",
+                "category": "exam",
+                "position": 3100,
+                "sense_ids": [],
+                "source": "qwerty-learner:122acd9:TOEFL_3_T",
+                "source_payload": {
+                  "glosses_zh": [
+                    "光合作用"
+                  ],
+                  "pronunciations": [
+                    {
+                      "raw_text": ",foto'sɪnθəsɪs",
+                      "region": "en-US"
+                    },
+                    {
+                      "raw_text": "ˌfoutou'sɪnθəsɪs",
+                      "region": "en-GB"
+                    }
+                  ],
+                  "source_record_id": null,
+                  "source_word": "photosynthesis"
+                }
+              },
+              {
+                "catalog_id": "exam:ecdict:gre",
+                "category": "exam",
+                "position": 4555,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "exam:ecdict:toefl",
+                "category": "exam",
+                "position": 5742,
+                "sense_ids": [],
+                "source": "ecdict:bc015ed2",
+                "source_payload": {}
+              },
+              {
+                "catalog_id": "subject:topic:biology",
+                "category": "subject",
+                "position": 901,
+                "sense_ids": [
+                  "b9ceed6e-5efd-568b-84a8-f6325da61a6f"
+                ],
+                "source": "open-dictionary:v2.0",
+                "source_payload": {}
+              }
+            ],
+            "illustrations": [],
+            "lexical": {
+              "antonyms": [],
+              "phrases": [],
+              "related_words": [],
+              "synonyms": []
+            },
+            "mnemonics": [
+              {
+                "content": "把植物想成一座靠阳光供电的工厂：它先接收光能，再把这种能量“存”进化学物质中，于是光能转成化学能，这整个过程就是光合作用。",
+                "format": "plain",
+                "kind": "memory-hook",
+                "provenance": {
+                  "source_entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+                  "source_field": "memory_hook_zh"
+                },
+                "review_status": "source-published",
+                "source": "open-dictionary:v2.0"
+              }
+            ],
+            "practice": {
+              "attested_examples": [],
+              "questions": [
+                {
+                  "answer": {
+                    "choice_ids": [
+                      "A",
+                      "B"
+                    ],
+                    "explanation_zh": "在本词条中，cancel 表示「取消；使作废」。",
+                    "text": "取消；使作废"
+                  },
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "使达到最大"
+                    },
+                    {
+                      "id": "B",
+                      "text": "缩短时间或内容"
+                    },
+                    {
+                      "id": "C",
+                      "text": "取消；使作废"
+                    },
+                    {
+                      "id": "D",
+                      "text": "招致并承担"
+                    }
+                  ],
+                  "kind": "meaning_choice",
+                  "prompt": "「cancel」的哪一项释义正确？",
+                  "provenance": {
+                    "field": "senses.short_gloss",
+                    "sense_id": "17ac710d-b054-54a7-b3fd-8745fcbdfee7"
+                  },
+                  "question_id": "4daf19b0-6591-50ed-a7cd-53f81b0deb2c:meaning_choice",
+                  "review_status": "unreviewed",
+                  "source": "leximeet:practice-rules-v1"
+                }
+              ]
+            },
+            "schema_version": "leximeet.learning-card.v1",
+            "source_signals": []
+          },
+          "lookup_key": "photosynthesis",
+          "memory_hook_zh": "把植物想成一座靠阳光供电的工厂：它先接收光能，再把这种能量“存”进化学物质中，于是光能转成化学能，这整个过程就是光合作用。",
+          "origin": "curated",
+          "pronunciations": [
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-US",
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "US"
+              ],
+              "text": "/ˌfoʊ.toʊˈsɪn.θə.sɪs/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-GB",
+              "source": "open-dictionary:v2.0",
+              "tags": [
+                "UK"
+              ],
+              "text": "/ˌfəʊ.təʊˈsɪn.θə.sɪs/"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-GB",
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [
+                "UK"
+              ],
+              "text": "[ˌfəʊ.tʰəʊˈsɪn̪.θə.sɪs]"
+            },
+            {
+              "etymology_id": "et1",
+              "notation": "IPA",
+              "pos": "noun",
+              "region": "en-US",
+              "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "tags": [
+                "US"
+              ],
+              "text": "[ˌfŏʊ.ɾoʊˈsɪn̪.θə.sɪs]"
+            },
+            {
+              "etymology_id": null,
+              "notation": "ARPABET",
+              "pos": null,
+              "region": "en-US",
+              "source": "cmudict:74790861",
+              "tags": [],
+              "text": "F OW2 T OW0 S IH1 N TH AH0 S IH0 S"
+            }
+          ],
+          "schema_version": "leximeet.entry.v2",
+          "senses": [
+            {
+              "display_order": 0,
+              "english_gloss": "Any process by which plants and other photoautotrophs convert light energy into chemical energy.",
+              "english_gloss_source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
+              "etymology_id": "et1",
+              "examples": [
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Plants use sunlight for photosynthesis.",
+                  "translation": "植物利用阳光进行光合作用。"
+                },
+                {
+                  "source": "open-dictionary:v2.0",
+                  "text": "Photosynthesis converts light energy into chemical energy.",
+                  "translation": "光合作用把光能转化为化学能。"
+                }
+              ],
+              "labels": [
+                {
+                  "code": "uncountable",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "usually",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "learner_explanation_zh": "植物和其他能利用光能的生物把光能转化为化学能的过程。可以把它想成植物用阳光给自己“充能”，并把能量存进有机物中。",
+              "pos": "noun",
+              "priority": "core",
+              "sense_id": "b9ceed6e-5efd-568b-84a8-f6325da61a6f",
+              "short_gloss": "光能转化为化学能的过程",
+              "source_ref": {
+                "entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+                "etymology_id": "et1",
+                "group_index": 0,
+                "pos": "noun",
+                "sense_id": "s1",
+                "source": "open-dictionary:v2.0"
+              },
+              "topics": [
+                {
+                  "code": "biochemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "biology",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "chemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "microbiology",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "natural-sciences",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "organic-chemistry",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                },
+                {
+                  "code": "physical-sciences",
+                  "scope": "sense",
+                  "source": "open-dictionary:v2.0"
+                }
+              ],
+              "usage_note_zh": "常用“植物进行光合作用”“通过光合作用制造……”“光合作用需要……”。它通常指一个过程，作不可数名词使用，不要随意加复数词尾。说明具体机制时，常把光、水、二氧化碳、氧气或糖放在它前后作搭配。"
+            }
+          ],
+          "source_entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
+          "study_notes_zh": [
+            "先记住“阳光驱动的能量储存”这一核心画面，再补充二氧化碳、水、糖和氧气等具体内容。不要把光合作用误解成植物的“呼吸”；呼吸作用是另一种能量过程。"
+          ]
+        }
       }
     }
   }

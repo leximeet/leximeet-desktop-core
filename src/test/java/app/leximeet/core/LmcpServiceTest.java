@@ -135,7 +135,7 @@ class LmcpServiceTest {
       var out = success(rpc(s, "hello", hello(s), null));
       assertEquals(19, out.path("methods").size());
       assertEquals(
-          "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+          "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
           out.path("contractDigest").asText());
       assertFalse(out.has("workspaceId"));
       // 正式版不同摘要不阻止连接；响应始终返回本机已经验证过的随包身份。
@@ -157,7 +157,7 @@ class LmcpServiceTest {
             hello(s).put("contractVersion", version).put("contractDigest", "f".repeat(64));
         var result = success(rpc(s, "hello", request, null));
         assertEquals("1.0.0", result.path("apiVersion").asText());
-        assertEquals("1.0.0", result.path("contractVersion").asText());
+        assertEquals("1.1.0", result.path("contractVersion").asText());
         assertFalse(result.has("workspaceId"));
         assertFalse(result.has("account"));
       }

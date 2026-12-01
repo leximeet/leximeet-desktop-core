@@ -136,6 +136,8 @@ final class LmcpReading {
     return Json.MAPPER
         .createObjectNode()
         .put("release", p.path("release").asText())
+        .put("releaseSha256", model.lexicon.metadata(db).path("manifestSha").asText())
+        .put("edition", model.lexicon.metadata(db).path("edition").asText())
         .set("entry", entry);
   }
 

@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "algorithm": "sha256-jcs-manifest/1",
-  "contractVersion": "1.0.0",
-  "configurationSha256": "ad00bf25b7cd6b419091d91a17579869f5544565927b4fad6caf8a4376005fe8",
+  "contractVersion": "1.1.0",
+  "configurationSha256": "2a99d0ede08c22fb8fa00df2f46593ca39d0a67084a86d502918860a971edc6d",
   "files": [
     {
       "path": "docs/extensions/browser.md",
@@ -26,7 +26,7 @@
     },
     {
       "path": "docs/接口规范.md",
-      "sha256": "9010f58a8890d31596c1ab546857b054359cc6d5067fc6f3673700f08b52dd7d"
+      "sha256": "f05c416b9d3889e4ec3d938926e5e1e114348ca4f440c63224e48afbaba16da9"
     },
     {
       "path": "docs/架构与接入.md",
@@ -62,11 +62,11 @@
     },
     {
       "path": "schemas/desktop-api.v1.schema.json",
-      "sha256": "736a1b4a183f894b92d4e007c49e8d78f18513b8697a16d88e93e715561cc1bf"
+      "sha256": "5658ca40331bbbeae97a513bb8a47b50be650808f5891f96741f55bfdae18fb5"
     },
     {
       "path": "schemas/dictionary-entry.v2.schema.json",
-      "sha256": "cb6704a83588ceaa6e16e63ff1936bc0d3ae3137572ba623e13e81cc9ae339d1"
+      "sha256": "a3aa75ebc7cdc561a9c3d1b37962c26d4162ac7607e022209e337c28236afc1c"
     },
     {
       "path": "schemas/reading-domain.v1.schema.json",

@@ -376,6 +376,30 @@ final class DesktopPracticeSessions {
         id);
   }
 
+  // 公共题目随发行清单校验；判题前还要确认题号、选项和标准答案确实属于当前词条。
+  private static JsonNode meaningQuestion(JsonNode entry, String entryId) {
+    for (var q : entry.path("learning").path("practice").path("questions")) {
+      String kind = q.path("kind").asText();
+      if (!(kind.equals("meaning_choice") || kind.equals("reference_choice"))
+          || !q.path("question_id").asText().equals(entryId + ":" + kind)
+          || q.path("prompt").asText().isBlank()
+          || q.path("choices").size() != 4) continue;
+      var answer = q.path("answer");
+      if (answer.path("choice_ids").size() != 1 || answer.path("explanation_zh").asText().isBlank())
+        continue;
+      var ids = new java.util.HashSet<String>();
+      boolean matches = false;
+      for (var choice : q.path("choices")) {
+        String id = choice.path("id").asText();
+        if (id.matches("[A-D]") && !choice.path("text").asText().isBlank()) ids.add(id);
+        if (id.equals(answer.path("choice_ids").path(0).asText())
+            && choice.path("text").equals(answer.path("text"))) matches = true;
+      }
+      if (ids.size() == 4 && matches) return q;
+    }
+    return null;
+  }
+
   private ObjectNode question(Connection db, LmcpService.Caller caller, JsonNode p)
       throws Exception {
     String id = p.path("sessionId").asText();
@@ -414,7 +438,14 @@ final class DesktopPracticeSessions {
                 ? DesktopPractice.displayMeaning(detail)
                 : detail.path("meaning").asText(),
         prompt = word;
-    if (meaning.isBlank() && List.of("meaning-choice", "recall", "cloze").contains(mode))
+    // 看词选义优先采用词典题目；冻结后，更新词包也不会改变本次作答。
+    JsonNode bankQuestion =
+        mode.equals("meaning-choice") && ref.path("kind").asText().equals("dictionary")
+            ? meaningQuestion(detail.path("entry"), ref.path("entryId").asText())
+            : null;
+    if (bankQuestion == null
+        && meaning.isBlank()
+        && List.of("meaning-choice", "recall", "cloze").contains(mode))
       throw LmcpService.error("EXERCISE_UNAVAILABLE", "词条没有真实释义，无法生成此练习");
     ObjectNode out =
         Json.MAPPER
@@ -432,7 +463,24 @@ final class DesktopPracticeSessions {
     out.set("word", ref);
     var choices = out.putArray("choices");
     String correctChoice = null;
-    if (mode.equals("meaning-choice")) {
+    if (bankQuestion != null) {
+      prompt = bankQuestion.path("prompt").asText();
+      var bank = out.putObject("_bank");
+      bank.put("questionId", bankQuestion.path("question_id").asText());
+      bank.put("kind", bankQuestion.path("kind").asText());
+      bank.put("releaseSha256", workspace.lexicon.metadata(db).path("manifestSha").asText());
+      bank.put("explanation", bankQuestion.path("answer").path("explanation_zh").asText());
+      var ids = bank.putObject("choiceIds");
+      String answerId = bankQuestion.path("answer").path("choice_ids").get(0).asText();
+      for (JsonNode option : bankQuestion.path("choices")) {
+        // 界面只拿本轮随机 ID；同步时还原选择在原题中的 A/B/C/D 身份。
+        String choice = LmcpService.uuid();
+        String sourceId = option.path("id").asText();
+        choices.addObject().put("choiceId", choice).put("text", option.path("text").asText());
+        ids.put(choice, sourceId);
+        if (answerId.equals(sourceId)) correctChoice = choice;
+      }
+    } else if (mode.equals("meaning-choice")) {
       var options =
           workspace
               .desktop
@@ -482,13 +530,13 @@ final class DesktopPracticeSessions {
         word,
         correctChoice);
     var exposed = out.deepCopy();
-    exposed.remove("_displayMeaning");
+    exposed.remove(List.of("_displayMeaning", "_bank"));
     return exposed;
   }
 
   private ObjectNode publicQuestion(JsonNode row) throws Exception {
     var out = Json.object(Json.MAPPER.readTree(row.path("payload").asText()));
-    out.remove("_displayMeaning");
+    out.remove(List.of("_displayMeaning", "_bank"));
     if (row.path("assisted").asBoolean())
       out.put("answerVisible", true).put("revealedAnswer", row.path("answer").asText());
     return out;
@@ -556,11 +604,14 @@ final class DesktopPracticeSessions {
       for (JsonNode option : question.path("choices"))
         if (option.path("choiceId").asText().equals(input.path("choiceId").asText())) found = true;
       if (!found) throw LmcpService.error("INVALID_ARGUMENT", "选项不属于本题");
-      record.put(
-          "choiceId",
-          input.path("choiceId").asText().equals(row.path("correct_choice").asText())
-              ? workspace.desktop.words().detail(db, DesktopDataModel.id(ref)).path("id").asText()
-              : "incorrect");
+      // 现行词库题保留实际选项，复用同一提交号改选另一个错误选项也能被识别。
+      if (question.has("_bank")) record.put("choiceId", input.path("choiceId").asText());
+      else
+        record.put(
+            "choiceId",
+            input.path("choiceId").asText().equals(row.path("correct_choice").asText())
+                ? workspace.desktop.words().detail(db, DesktopDataModel.id(ref)).path("id").asText()
+                : "incorrect");
     } else record.put("answer", input.path("answer").asText());
     var before = workspace.learning(db, ref, service.businessClock.instant());
     boolean
@@ -580,12 +631,18 @@ final class DesktopPracticeSessions {
             .put("word", row.path("answer").asText())
             .put("caseSensitive", question.path("caseSensitive").asBoolean());
     var options = frozen.putArray("options");
-    options
-        .addObject()
-        .put(
-            "id",
-            workspace.desktop.words().detail(db, DesktopDataModel.id(ref)).path("id").asText());
-    options.addObject().put("id", "incorrect");
+    if (question.has("_bank")) {
+      frozen.set("correctChoiceId", row.get("correct_choice"));
+      for (var choice : question.path("choices"))
+        options.addObject().set("id", choice.get("choiceId"));
+    } else {
+      options
+          .addObject()
+          .put(
+              "id",
+              workspace.desktop.words().detail(db, DesktopDataModel.id(ref)).path("id").asText());
+      options.addObject().put("id", "incorrect");
+    }
     boolean correct = workspace.desktop.practice().record(db, record, frozen);
     if (reveal)
       Sql.execute(
@@ -614,6 +671,8 @@ final class DesktopPracticeSessions {
             .put("assisted", assisted)
             .put("revealedAnswer", reveal ? row.path("answer").asText() : null)
             .put("workspaceRevision", LmcpService.meta(db, "revision"));
+    if (question.has("_bank"))
+      result.put("explanation", question.path("_bank").path("explanation").asText());
     result.set("learning", after);
     result.set("memory", memory(db, ref));
     return result;
@@ -692,6 +751,15 @@ final class DesktopPracticeSessions {
             .put("questionDigest", LmcpContract.digest(audit))
             .put("answerDigest", LmcpContract.digest(input))
             .put("judgeVersion", "leximeet.judge/1"));
+    if (question.has("_bank")) {
+      var bank = question.path("_bank");
+      var reference = ((ObjectNode) d.path("evidence")).putObject("dictionaryQuestion");
+      for (String key : List.of("releaseSha256", "questionId", "kind"))
+        reference.set(key, bank.get(key));
+      if (input.path("kind").asText().equals("choice"))
+        reference.set(
+            "selectedChoiceId", bank.path("choiceIds").get(input.path("choiceId").asText()));
+    }
     return d;
   }
 

@@ -128,6 +128,85 @@ class DesktopPracticeMeaningTest {
   }
 
   @Test
+  void releasedQuestionIsFrozenScoredAndIdentifiableAcrossLmcpAndSync() throws Exception {
+    var f = fixture();
+    Path idx = f.index(directory);
+    JsonNode sample;
+    try (var in = getClass().getResourceAsStream("/practice-dictionary-cancel-005.json")) {
+      sample = Json.MAPPER.readTree(in);
+    }
+    String entry = sample.path("entry_id").asText();
+    try (var db = DriverManager.getConnection("jdbc:sqlite:" + idx)) {
+      Sql.execute(
+          db,
+          "INSERT INTO entries VALUES(?,?,?,?,?,?)",
+          entry,
+          "cancel",
+          "cancel",
+          "取消",
+          sample.toString(),
+          2);
+      Sql.execute(
+          db, "UPDATE metadata SET payload=json_set(payload,'$.version','0.0.5','$.entryCount',3)");
+    }
+    try (var s = new LeximeetService(directory, CLOCK)) {
+      s.desktop()
+          .mount(
+              object()
+                  .put("file", idx.toString())
+                  .put("edition", "core-text")
+                  .put("version", "0.0.5")
+                  .put("manifestSha", SHA)
+                  .put("entryCount", 3));
+      var auth = LmcpServiceTest.pair(s).path("authorization");
+      var response =
+          LmcpServiceTest.success(
+              LmcpServiceTest.rpc(
+                  s,
+                  "getPublicEntry",
+                  object().put("entryId", entry).put("release", "0.0.5"),
+                  auth));
+      assertEquals(SHA, response.path("releaseSha256").asText());
+      assertEquals("core-text", response.path("edition").asText());
+      assertEquals(sample.path("learning"), response.path("entry").path("learning"));
+      var q = s.desktop().query(request("practiceQuestion", entry, "meaning-choice", uuid()));
+      var source = sample.at("/learning/practice/questions/0");
+      assertEquals(source.path("prompt"), q.path("prompt"));
+      assertFalse(q.has("_bank"));
+      assertFalse(q.has("explanation"));
+      assertEquals(4, q.path("options").size());
+      var choice =
+          java.util.stream.StreamSupport.stream(q.path("options").spliterator(), false)
+              .filter(o -> o.path("text").equals(source.at("/answer/text")))
+              .findFirst()
+              .orElseThrow();
+      var input = answer(q, "meaning-choice").put("choiceId", choice.path("id").asText());
+      var feedback = s.desktop().command(input).path("practiceFeedback");
+      assertTrue(feedback.path("correct").asBoolean());
+      assertEquals(1, feedback.path("delta").asInt());
+      assertEquals(source.at("/answer/explanation_zh"), feedback.path("explanation"));
+      assertTrue(s.desktop().command(input).path("practiceFeedback").path("duplicate").asBoolean());
+      var fact =
+          s.lmcp()
+              .database
+              .read(
+                  db ->
+                      Sql.first(
+                          db, "SELECT payload FROM desktop_entities WHERE entity_type='practice'"));
+      var ref =
+          Json.MAPPER.readTree(fact.path("payload").asText()).at("/evidence/dictionaryQuestion");
+      assertEquals(source.path("question_id"), ref.path("questionId"));
+      assertEquals("C", ref.path("selectedChoiceId").asText());
+      assertEquals(SHA, ref.path("releaseSha256").asText());
+      var wrong = answer(q, "meaning-choice").put("choiceId", q.at("/options/0/id").asText());
+      s.desktop().command(wrong);
+      assertThrows(
+          ApiException.class,
+          () -> s.desktop().command(wrong.put("choiceId", q.at("/options/1/id").asText())));
+    }
+  }
+
+  @Test
   void explicitCustomIdJudgesTheAvailableOptionWithoutChangingStableReference() throws Exception {
     var f = fixture();
     Path index = f.index(directory);

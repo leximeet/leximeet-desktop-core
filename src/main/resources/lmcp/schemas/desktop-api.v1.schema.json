@@ -571,6 +571,15 @@
         },
         "entry": {
           "$ref": "https://github.com/leximeet/leximeet-dictionary/schemas/leximeet.entry.v2.schema.json"
+        },
+        "releaseSha256": {
+          "$ref": "https://leximeet.github.io/contracts/reading-domain.v1.schema.json#/$defs/Sha256"
+        },
+        "edition": {
+          "enum": [
+            "core-text",
+            "full-text"
+          ]
         }
       },
       "required": [

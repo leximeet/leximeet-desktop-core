@@ -6,9 +6,9 @@ GitHub 与 Gitee 是平级的代码、问题反馈和贡献入口。正式版本
 
 **Core 负责词遇桌面的本机学习和资料事务。** 公共词典只读，个人资料保存在 SQLite；练习、遇见、学习规划和插件连接共用同一个权威工作区。
 
-`Java 21` · `Spring Boot 3.5.16` · `SQLite` · `FSRS-6` · `1.1.0 含 IDEA 只读连接`
+`Java 21` · `Spring Boot 3.5.16` · `SQLite` · `FSRS-6` · `Core 1.2.0`
 
-源码 **1.1.0** 为词遇 IDEA 提供独立的只读授权，继续支持原有浏览器和 AI 助手连接。见 [1.1.0 发行说明](docs/版本/1.1.0.md)及 [GitHub Release](https://github.com/leximeet/leximeet-desktop-core/releases)。IDEA 需要配套的 Desktop 1.1.0；Core 本身没有桌面界面。
+1.1.0 起为词遇 IDEA 提供独立的只读授权，继续支持原有浏览器和 AI 助手连接。见 [1.1.0 发行说明](docs/版本/1.1.0.md)及 [GitHub Release](https://github.com/leximeet/leximeet-desktop-core/releases)。IDEA 需要配套的 Desktop 1.1.0；Core 本身没有桌面界面。
 
 [快速开始](docs/快速开始.md) · [架构设计](docs/架构设计.md) · [功能设计](docs/功能设计.md) · [职责与接口](docs/1.0.0核心职责.md) · [学习规则](docs/统一学习规则.md) · [完整文档](docs/README.md)
 
@@ -30,11 +30,13 @@ flowchart LR
   H --> M
   M --> C[Java Core：校验、判题、事务]
   C --> D[(个人 SQLite)]
-  C --> R[(Dictionary 0.0.3：只读)]
+  C --> R[(Dictionary 0.0.5：只读)]
 ```
 
 </details>
 <!-- /leximeet-diagram -->
+
+**1.2.0 源码更新。** 核心支持 Dictionary 0.0.5 的公开词卡、冻结判题和跨端作答证据。 [使用与设计说明](docs/词条题库与练习证据.md)
 
 ## 这里负责什么
 

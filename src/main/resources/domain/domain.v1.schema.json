@@ -526,6 +526,42 @@
             },
             "judgeVersion": {
               "const": "leximeet.judge/1"
+            },
+            "dictionaryQuestion": {
+              "type": "object",
+              "properties": {
+                "releaseSha256": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "questionId": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-f0-9-]{36}:(meaning_choice|context_cloze|word_choice|reference_choice|form_choice)$"
+                },
+                "kind": {
+                  "enum": [
+                    "meaning_choice",
+                    "context_cloze",
+                    "word_choice",
+                    "reference_choice",
+                    "form_choice"
+                  ]
+                },
+                "selectedChoiceId": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              },
+              "required": [
+                "releaseSha256",
+                "questionId",
+                "kind"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -1877,6 +1913,42 @@
             },
             "judgeVersion": {
               "const": "leximeet.judge/1"
+            },
+            "dictionaryQuestion": {
+              "type": "object",
+              "properties": {
+                "releaseSha256": {
+                  "$ref": "#/$defs/Sha256Read"
+                },
+                "questionId": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-f0-9-]{36}:(meaning_choice|context_cloze|word_choice|reference_choice|form_choice)$"
+                },
+                "kind": {
+                  "enum": [
+                    "meaning_choice",
+                    "context_cloze",
+                    "word_choice",
+                    "reference_choice",
+                    "form_choice"
+                  ]
+                },
+                "selectedChoiceId": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              },
+              "required": [
+                "releaseSha256",
+                "questionId",
+                "kind"
+              ],
+              "additionalProperties": true
             }
           },
           "required": [

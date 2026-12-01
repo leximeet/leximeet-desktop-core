@@ -39,6 +39,48 @@
         "schema_version": {
           "const": "leximeet.learning-card.v1"
         },
+        "pronunciation_hint_zh": {
+          "type": "object",
+          "description": "0.0.4 起 Lite、Core 和 Full 的每张词卡都有普通话汉字近似读音。",
+          "required": [
+            "text",
+            "stress",
+            "source"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "pattern": "^[一-鿿]+(·[一-鿿]+)*$"
+            },
+            "stress": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "source": {
+              "enum": [
+                "editorial",
+                "dictionary-ipa",
+                "cmudict",
+                "ecdict",
+                "espeak-ng",
+                "spelling"
+              ]
+            },
+            "pronunciation_index": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "对应 pronunciations 数组的下标。"
+            },
+            "tip": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "collections": {
           "type": "array",
           "items": {
@@ -333,6 +375,7 @@
           "properties": {
             "questions": {
               "type": "array",
+              "description": "0.0.5 的 Core 与 Lite 每词两至三题，Full 补充词有可用中文释义时附一道辨义题。",
               "items": {
                 "type": "object",
                 "required": [
@@ -344,11 +387,105 @@
                   "source",
                   "review_status"
                 ],
+                "if": {
+                  "properties": {
+                    "source": {
+                      "enum": [
+                        "leximeet:practice-rules-v1",
+                        "leximeet:practice-editorial-v1"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "provenance"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "meaning_choice",
+                        "word_choice",
+                        "context_cloze",
+                        "reference_choice",
+                        "form_choice"
+                      ]
+                    },
+                    "prompt": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "choices": {
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "A",
+                              "B",
+                              "C",
+                              "D"
+                            ]
+                          },
+                          "text": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "answer": {
+                      "properties": {
+                        "choice_ids": {
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": {
+                            "enum": [
+                              "A",
+                              "B",
+                              "C",
+                              "D"
+                            ]
+                          },
+                          "type": "array"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "explanation_zh": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "provenance": {
+                      "required": [
+                        "field"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "review_status": {
+                      "const": "unreviewed"
+                    }
+                  }
+                },
                 "properties": {
                   "question_id": {
+                    "description": "同一题目跨安装组合的稳定标识。",
                     "type": "string"
                   },
                   "kind": {
+                    "description": "0.0.5 包含英选中、语境填空、中选英、英文参见词辨认和词形变化。",
                     "type": "string"
                   },
                   "prompt": {
@@ -408,8 +545,29 @@
                   },
                   "provenance": {
                     "type": "object",
-                    "required": [],
-                    "properties": {}
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "exchange_code": {
+                        "enum": [
+                          "p",
+                          "d",
+                          "i",
+                          "3",
+                          "s",
+                          "r",
+                          "t"
+                        ]
+                      },
+                      "sense_id": {
+                        "type": "string"
+                      },
+                      "example_index": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
                   }
                 }
               }

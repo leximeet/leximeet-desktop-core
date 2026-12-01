@@ -1,6 +1,6 @@
 {
   "apiVersion": "1.0.0",
-  "packageVersion": "1.0.0",
+  "packageVersion": "1.1.0",
   "status": "release-preparation",
   "runtimeImplemented": false,
   "transport": "binding-specific",
@@ -11,7 +11,7 @@
   "jointAcceptancePassed": false,
   "preReleaseCompatibility": "none",
   "releasedDataPolicy": "preserve-from-application-1.0.0",
-  "contractDigest": "61a44cc2f7f73fef81b007c844e1f2fa4deb955bf21a69236ee7b4f713808c49",
+  "contractDigest": "6c554c9975b1413dfc0a68f8abfac7ae57b745bd7071d639dd9d332eec5f8006",
   "contractManifest": "contract-manifest.json",
   "contractDigestAlgorithm": "sha256-jcs-manifest/1",
   "domainSchema": "schemas/reading-domain.v1.schema.json",
