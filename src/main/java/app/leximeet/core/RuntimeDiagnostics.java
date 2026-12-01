@@ -16,6 +16,7 @@ final class RuntimeDiagnostics {
           "/api/export",
           "/api/import",
           "/api/export-archive",
+          "/api/preview-archive",
           "/api/restore-archive",
           "/api/settings",
           "/api/desktop/state",

@@ -102,7 +102,7 @@ public final class CoreServer implements AutoCloseable {
         sendArchive(exchange);
         return;
       }
-      if (exchange.getRequestURI().getRawPath().equals("/api/restore-archive")) {
+      if (archiveUpload(exchange)) {
         method(exchange.getRequestMethod(), "POST");
         send(exchange, 200, restoreArchive(exchange));
         return;
@@ -283,10 +283,14 @@ public final class CoreServer implements AutoCloseable {
             : Json.MAPPER.readTree(data));
   }
 
+  private static boolean archiveUpload(HttpExchange exchange) {
+    String route = exchange.getRequestURI().getRawPath();
+    return route.equals("/api/preview-archive") || route.equals("/api/restore-archive");
+  }
+
   private static long bodyLimit(HttpExchange exchange) {
     if (exchange.getRequestMethod().equals("POST")) {
-      if (exchange.getRequestURI().getRawPath().equals("/api/restore-archive"))
-        return MAX_ARCHIVE_BYTES;
+      if (archiveUpload(exchange)) return MAX_ARCHIVE_BYTES;
       if (exchange.getRequestURI().getRawPath().equals("/api/import")) return MAX_BACKUP_BYTES;
     }
     return MAX_BODY_BYTES;
@@ -315,7 +319,12 @@ public final class CoreServer implements AutoCloseable {
     if (exchange.getRequestHeaders().containsKey("Content-Encoding"))
       throw ApiException.badRequest("不接受压缩的文件备份");
     try (PortableBackup.Archive archive = PortableBackup.receive(exchange.getRequestBody())) {
-      return service.restorePortableBackup(archive.file());
+      if (exchange.getRequestURI().getRawPath().equals("/api/preview-archive"))
+        return service.previewPortableBackup(archive.file());
+      String digest = exchange.getRequestHeaders().getFirst("X-Leximeet-Preview-SHA256");
+      return digest == null
+          ? service.restorePortableBackup(archive.file())
+          : service.restorePreviewedBackup(archive.file(), digest);
     }
   }
 

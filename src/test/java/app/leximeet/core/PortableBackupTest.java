@@ -428,6 +428,25 @@ class PortableBackupTest {
   }
 
   @Test
+  void previewBindsFileAndRetainsPreviousFactsBeforeReplacement() throws Exception {
+    try (var source = new LeximeetService(directory.resolve("incoming"), Clock.systemUTC());
+        var target = new LeximeetService(directory.resolve("current"), Clock.systemUTC());
+        var archive = source.exportPortableBackup()) {
+      CoreTestData.collect(target, Json.MAPPER.createObjectNode().put("word", "keep-me"));
+      var preview = target.previewPortableBackup(archive.file());
+      assertEquals(0, preview.path("words").asInt());
+      assertEquals(1, target.snapshot().path("words").size());
+      assertThrows(
+          ApiException.class, () -> target.restorePreviewedBackup(archive.file(), "changed"));
+      assertEquals(1, target.snapshot().path("words").size());
+      var restored = target.restorePreviewedBackup(archive.file(), preview.path("sha256").asText());
+      assertEquals(0, target.snapshot().path("words").size());
+      var retained = directory.resolve("current").resolve(restored.path("retainedFile").asText());
+      assertEquals(1, target.previewPortableBackup(retained).path("words").asInt());
+    }
+  }
+
+  @Test
   void failedCopyRollsBackAllDeletedRows() throws Exception {
     Path source = directory.resolve("source-rollback");
     Path archive = directory.resolve("rollback.sqlite");

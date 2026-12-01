@@ -238,6 +238,33 @@ public final class LeximeetService implements AutoCloseable {
     return PortableBackup.create(database);
   }
 
+  ObjectNode previewPortableBackup(Path file) throws Exception {
+    var counts = database.read(current -> PortableBackup.validate(current, file));
+    return counts.put("sha256", PortableBackup.digest(file));
+  }
+
+  synchronized ObjectNode restorePreviewedBackup(Path file, String digest) throws Exception {
+    if (!PortableBackup.digest(file).equals(digest))
+      throw ApiException.badRequest("所选文件在预览后已改变，请重新预览");
+    // 备份与替换共用数据库锁，期间到达的采集不能漏出保留副本。
+    return database.read(
+        current -> {
+          Path retained;
+          try (var archive = exportPortableBackup()) {
+            retained =
+                java.nio.file.Files.createTempFile(
+                    database.dataDir(), "before-restore-", ".sqlite");
+            try (var output = java.nio.file.Files.newOutputStream(retained)) {
+              java.nio.file.Files.copy(archive.file(), output);
+            } catch (Exception error) {
+              java.nio.file.Files.deleteIfExists(retained);
+              throw error;
+            }
+          }
+          return restorePortableBackup(file).put("retainedFile", retained.getFileName().toString());
+        });
+  }
+
   // 恢复是用户明确确认后的完整替换；去授权及结构检查在写入本机资料前完成。
   public synchronized ObjectNode restorePortableBackup(Path file) throws Exception {
     ObjectNode result = database.restoreFrom(file);
