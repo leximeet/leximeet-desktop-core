@@ -74,7 +74,7 @@ class MainProcessTest {
         JsonNode ready = handshake(first);
         assertEquals("1", ready.path("protocolVersion").asText());
         assertEquals("test", ready.path("profile").asText());
-        assertEquals("Spring Boot 3.5.16", ready.path("startup").path("framework").asText());
+        assertEquals("JDK 21", ready.path("startup").path("framework").asText());
         assertTrue(ready.path("startup").path("javaVersion").asText().startsWith("21."));
         assertTrue(ready.path("startup").path("frameworkMs").asDouble() > 0);
         assertTrue(

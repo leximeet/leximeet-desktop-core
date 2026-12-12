@@ -7,7 +7,7 @@ import java.util.IdentityHashMap;
 import org.sqlite.SQLiteErrorCode;
 import org.sqlite.SQLiteException;
 
-// 解开 Spring 装配异常，但只输出固定分类和最底层类型；任意异常 message 都不直接回显。
+// 解开初始化异常，但只输出固定分类和最底层类型；任意异常 message 都不直接回显。
 final class StartupDiagnostic {
   private StartupDiagnostic() {}
 

@@ -69,6 +69,23 @@ class CardLayoutSupportTest {
   }
 
   @Test
+  void dictionaryFieldsKeepTheirOrderAndLegacyLayoutRemainsReadable() throws Exception {
+    var current = CardLayoutSupport.defaults();
+    current.put("level", "rich");
+    current.putArray("customSections").add("meaning").add("evidence").add("note");
+    CardLayoutSupport.validateStored(current);
+    var input =
+        json(
+            """
+        {"expectedRevision":0,"level":"complete","mode":"custom",
+        "customSections":["meaning","lexical","examples","forms","quiz","note"]}
+        """);
+    assertEquals(
+        input.get("customSections"),
+        CardLayoutSupport.update(input, current).get("customSections"));
+  }
+
+  @Test
   void invalidOrStaleMutationNeverChangesStoredLayout() throws Exception {
     try (var service = new LeximeetService(temporary.resolve("profile"), Clock.systemUTC())) {
       var first =

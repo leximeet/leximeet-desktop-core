@@ -158,7 +158,7 @@ class FileBusinessClockTest {
     assertThrows(
         IllegalArgumentException.class,
         () ->
-            new CoreConfiguration()
-                .clock(new CoreOptions(profile, "a".repeat(32), "production", false, 0, 0, file)));
+            CoreApplication.businessClock(
+                new CoreOptions(profile, "a".repeat(32), "production", false, 0, 0, file)));
   }
 }

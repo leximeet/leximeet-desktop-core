@@ -15,23 +15,34 @@ public final class Main {
       CoreOptions options = CoreOptions.parse(arguments);
       optionsParsed = true;
       StartupTiming timing = new StartupTiming(mainStartedNanos);
-      var context = CoreApplication.start(options, timing);
-      CoreServer server = context.getBean(CoreServer.class);
-      System.out.println(
-          Json.MAPPER.writeValueAsString(
-              Map.of(
-                  "port",
-                  server.port(),
-                  "protocolVersion",
-                  "1",
-                  "dataDir",
-                  options.dataDir().toString(),
-                  "profile",
-                  options.profile(),
-                  "startup",
-                  timing.snapshot())));
-      System.out.flush();
-      new CountDownLatch(1).await();
+      try (var application = CoreApplication.start(options, timing)) {
+        Runtime.getRuntime()
+            .addShutdownHook(
+                new Thread(
+                    () -> {
+                      try {
+                        application.close();
+                      } catch (Exception error) {
+                        System.err.println(StartupDiagnostic.describe(error, true));
+                      }
+                    },
+                    "core-shutdown"));
+        System.out.println(
+            Json.MAPPER.writeValueAsString(
+                Map.of(
+                    "port",
+                    application.port(),
+                    "protocolVersion",
+                    "1",
+                    "dataDir",
+                    options.dataDir().toString(),
+                    "profile",
+                    options.profile(),
+                    "startup",
+                    timing.snapshot())));
+        System.out.flush();
+        new CountDownLatch(1).await();
+      }
     } catch (Throwable error) {
       System.err.println(StartupDiagnostic.describe(error, optionsParsed));
       System.exit(1);

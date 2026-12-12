@@ -1,12 +1,8 @@
 package app.leximeet.core;
 
 import java.util.Map;
-import org.springframework.boot.SpringBootVersion;
 
-/**
- * 仅保存两个启动阶段的时间，不启动采样线程。 frameworkMs 记录 SpringApplication 创建至容器 ready 的耗时；readyMs 记录从 main 入口到 eager bean
- * 完成且本机服务监听可用的耗时，不包含 JVM 创建、外部 HTTP 往返或首次 snapshot。
- */
+// 保持握手中的 frameworkMs 字段，记录数据库、领域服务和回环网关的完整初始化时间。
 final class StartupTiming {
   private final long mainStartedNanos;
   private long frameworkStartedNanos;
@@ -36,7 +32,7 @@ final class StartupTiming {
         "readyMs",
         readyMs,
         "framework",
-        "Spring Boot " + SpringBootVersion.getVersion(),
+        "JDK 21",
         "javaVersion",
         System.getProperty("java.version"));
   }

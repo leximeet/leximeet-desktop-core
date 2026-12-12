@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// 词卡展示偏好只保存模块标识与顺序，不复制词典、遇见或复习内容。 四档预设由客户端按同一稳定标识解析；自定义配置保留在本机设置中，修订号阻止旧窗口覆盖新选择。
+// 词卡展示偏好只保存模块标识与顺序，不复制词典、遇见或复习内容。 三档预设由客户端按同一稳定标识解析；自定义配置保留在本机设置中，修订号阻止旧窗口覆盖新选择。
 final class CardLayoutSupport {
   static final List<String> MODULES =
       List.of(
@@ -17,7 +17,16 @@ final class CardLayoutSupport {
           "evidence",
           "note",
           "encounterList",
-          "reviewSummary");
+          "reviewSummary",
+          "examples",
+          "explanations",
+          "usage",
+          "forms",
+          "memory",
+          "articles",
+          "lexical",
+          "catalogs",
+          "quiz");
   private static final Set<String> MODULE_IDS = Set.copyOf(MODULES);
 
   private CardLayoutSupport() {}
