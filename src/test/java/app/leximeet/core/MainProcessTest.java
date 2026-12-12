@@ -10,6 +10,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystemException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -61,7 +63,7 @@ class MainProcessTest {
     process.destroy();
     if (!process.waitFor(5, TimeUnit.SECONDS)) {
       process.destroyForcibly();
-      process.waitFor(5, TimeUnit.SECONDS);
+      assertTrue(process.waitFor(5, TimeUnit.SECONDS), "子进程未退出");
     }
   }
 
@@ -122,6 +124,20 @@ class MainProcessTest {
             Json.MAPPER.readTree(response.body()).path("words").get(0).path("word").asText());
       } finally {
         stop(restarted);
+      }
+    }
+    // 只在两个子进程都退出、重启读回已通过后清理本测试的临时库。
+    // Windows 可能短暂保留句柄，超过两秒仍占用则保留原始错误。
+    Path file = Path.of(dataDir, "leximeet.sqlite");
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
+    while (true) {
+      try {
+        Files.delete(file);
+        break;
+      } catch (FileSystemException busy) {
+        if (!System.getProperty("os.name").startsWith("Windows") || System.nanoTime() >= deadline)
+          throw busy;
+        Thread.sleep(50);
       }
     }
   }
