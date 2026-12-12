@@ -6,7 +6,7 @@ GitHub 与 Gitee 是平级的代码、问题反馈和贡献入口。正式版本
 
 **Core 负责词遇桌面的本机学习和资料事务。** 公共词典只读，个人资料保存在 SQLite；练习、遇见、学习规划和插件连接共用同一个权威工作区。
 
-`Java 21` · `Spring Boot 3.5.16` · `SQLite` · `FSRS-6` · `Core 1.2.0`
+`Java 21` · `SQLite` · `FSRS-6` · `Core 1.3.0`
 
 1.1.0 起为词遇 IDEA 提供独立的只读授权，继续支持原有浏览器和 AI 助手连接。见 [1.1.0 发行说明](docs/版本/1.1.0.md)及 [GitHub Release](https://github.com/leximeet/leximeet-desktop-core/releases)。IDEA 需要配套的 Desktop 1.1.0；Core 本身没有桌面界面。
 
@@ -75,7 +75,7 @@ python3 scripts/verify-release.py
 
 ## 许可与致谢
 
-本项目沿用 [GNU AGPL v3](LICENSE)。运行时依赖和词典资源各自保留许可，见[依赖与许可证](docs/依赖与许可证.md)。感谢 Spring、Xerial SQLite JDBC、Jackson、SLF4J、[java-fsrs](https://github.com/open-spaced-repetition/java-fsrs) 和 LexiMeet Dictionary。公共词典内容不因被应用使用而变成应用原创数据。
+本项目沿用 [GNU AGPL v3](LICENSE)。运行时依赖和词典资源各自保留许可，见[依赖与许可证](docs/依赖与许可证.md)。感谢 Xerial SQLite JDBC、Jackson、SLF4J、[java-fsrs](https://github.com/open-spaced-repetition/java-fsrs) 和 LexiMeet Dictionary。公共词典内容不因被应用使用而变成应用原创数据。
 
 ## 正式下载
 

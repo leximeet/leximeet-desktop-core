@@ -3,7 +3,6 @@
 
 from contextlib import closing
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -28,6 +27,42 @@ SOURCES = ROOT / "target/leximeet-core-sources.jar"
 BOM = ROOT / "target/bom.json"
 
 
+def verify_runtime_bytes(jar, entries):
+    """以 Maven 的实际运行时类路径为依据，逐份检查单文件中的类、原生库、SPI 和声明。"""
+    packaged = {}
+    expected_classes = set()
+    classpath = (ROOT / "target/runtime-classpath.txt").read_text(encoding="utf-8").strip()
+    for path in map(Path, classpath.split(os.pathsep)):
+        packaged[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        with zipfile.ZipFile(path) as original:
+            licensed = path.name == "fsrs-1.0.0.jar"  # 上游 Jar 未附许可，另核项目自带的 MIT 全文。
+            for name in original.namelist():
+                if name.endswith(("/", "module-info.class")):
+                    continue
+                target = name
+                base = name.rsplit("/", 1)[-1].lower()
+                if "license" in base or "notice" in base:
+                    target = f"META-INF/leximeet/dependencies/{path.stem}-jar/" + name
+                    licensed |= "license" in base
+                elif name.startswith("META-INF/services/"):
+                    providers = original.read(name).decode().splitlines()
+                    if not set(providers) <= set(jar.read(name).decode().splitlines()):
+                        raise RuntimeError(f"服务提供者缺失：{name}")
+                    continue
+                elif name.endswith(".class"):
+                    expected_classes.add(name)
+                elif not name.startswith("org/sqlite/native/"):
+                    continue
+                if target not in entries or jar.read(target) != original.read(name):
+                    raise RuntimeError(f"依赖原始字节不一致：{target}")
+            if not licensed:
+                raise RuntimeError(f"依赖未提供许可：{path.name}")
+    actual = {name for name in entries if name.endswith(".class") and not name.startswith("app/leximeet/")}
+    if actual != expected_classes:
+        raise RuntimeError("打包第三方类与运行时依赖不一致")
+    return packaged
+
+
 def check_artifacts():
     for path in (JAR, SOURCES, BOM, ROOT / "target/bom.xml"):
         if not path.is_file() or path.stat().st_size == 0:
@@ -35,14 +70,14 @@ def check_artifacts():
     with zipfile.ZipFile(JAR) as jar:
         entries = set(jar.namelist())
         required = {
-            "BOOT-INF/classes/app/leximeet/core/Main.class",
-            "BOOT-INF/classes/lmcp/contract-manifest.json",
+            "app/leximeet/core/Main.class",
+            "lmcp/contract-manifest.json",
             "META-INF/leximeet/LICENSE",
             "META-INF/leximeet/THIRD_PARTY_LICENSES/java-fsrs-MIT.txt",
             "META-INF/leximeet/docs/依赖与许可证.md",
         }
         retired = {"StudyPlanService", "ReviewService", "TodayQueue", "Proficiency", "LearningMetrics", "CsvVocabulary"}
-        if any("BOOT-INF/classes/app/leximeet/core/" + name + ".class" in entries for name in retired):
+        if any("app/leximeet/core/" + name + ".class" in entries for name in retired):
             raise RuntimeError("生产 Jar 仍含已退休的实验领域类")
         if not required <= entries:
             raise RuntimeError("Jar 缺少启动类、冻结协议或许可证")
@@ -50,26 +85,16 @@ def check_artifacts():
             if jar.read("META-INF/leximeet/" + source.relative_to(ROOT).as_posix()) != source.read_bytes():
                 raise RuntimeError("随包项目或第三方许可与原声明不一致")
         manifest = jar.read("META-INF/MANIFEST.MF").decode()
-        if "Start-Class: app.leximeet.core.Main" not in manifest:
-            raise RuntimeError("Jar 不是约定的 Spring Boot 可执行产物")
-        libs = [name for name in entries if name.startswith("BOOT-INF/lib/") and name.endswith(".jar")]
-        packaged = set()
-        for name in libs:
-            with zipfile.ZipFile(io.BytesIO(jar.read(name))) as nested:
-                # fsrs 发布 Jar 未携带许可，项目在 META-INF/leximeet 中补齐原 MIT 全文。
-                if "fsrs-1.0.0.jar" not in name and not any(
-                    "license" in entry.rsplit("/", 1)[-1].lower() for entry in nested.namelist()
-                ):
-                    raise RuntimeError(f"嵌套依赖缺少许可证：{name}")
-            packaged.add(name.rsplit("/", 1)[-1])
-        if not any("fsrs-1.0.0.jar" in name for name in libs):
-            raise RuntimeError("Jar 未保留固定 FSRS 依赖")
-        if any("junit" in name for name in libs):
-            raise RuntimeError("测试依赖进入生产 Jar")
+        if "Main-Class: app.leximeet.core.Main" not in manifest or "Multi-Release: true" not in manifest:
+            raise RuntimeError("缺少标准 JDK 入口或多版本依赖支持")
+        if any("org/springframework/" in name or name.startswith(("BOOT-INF/", "org/junit/"))
+               or name.endswith(".jar") for name in entries):
+            raise RuntimeError("发现 Spring、测试代码或未声明的嵌套依赖")
+        packaged = verify_runtime_bytes(jar, entries)
         # 冻结资源按原字节打包，不能由排版工具或 resource filtering 修改。
         for source in (ROOT / "src/main/resources/lmcp").rglob("*"):
             if source.is_file():
-                name = "BOOT-INF/classes/" + source.relative_to(ROOT / "src/main/resources").as_posix()
+                name = source.relative_to(ROOT / "src/main/resources").as_posix()
                 if jar.read(name) != source.read_bytes():
                     raise RuntimeError(f"冻结资源打包字节不一致：{name}")
     with zipfile.ZipFile(SOURCES) as source_jar:
@@ -84,8 +109,13 @@ def check_artifacts():
         raise RuntimeError("项目 SBOM 没有精确声明 AGPL-3.0-only")
     components = bom.get("components", [])
     declared = {f"{component['name']}-{component['version']}.jar" for component in components}
-    if declared != packaged:
-        raise RuntimeError("实际嵌套依赖与运行时 SBOM 不一致")
+    if declared != set(packaged):
+        raise RuntimeError("实际运行依赖与 SBOM 不一致")
+    for component in components:
+        name = f"{component['name']}-{component['version']}.jar"
+        hashes = {item["content"] for item in component["hashes"] if item["alg"] == "SHA-256"}
+        if packaged[name] not in hashes:
+            raise RuntimeError(f"运行依赖摘要不符：{name}")
     if any(not component.get("licenses") for component in components):
         raise RuntimeError("运行时 SBOM 存在未声明许可的依赖")
     if not any(component.get("name") == "fsrs" and component.get("version") == "1.0.0" for component in components):
@@ -157,7 +187,7 @@ def smoke(java):
 
 
 def reject_invalid_data(java):
-    """真实 java -jar 解开 Spring 包装错误，保留拒绝的隔离文件原字节。"""
+    """真实 java -jar 检查安全启动错误，保留拒绝的隔离文件原字节。"""
     codes = []
     with tempfile.TemporaryDirectory(prefix="leximeet-core-reject-") as owned:
         for name, version, expected in (

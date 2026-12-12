@@ -3,7 +3,7 @@ package app.leximeet.core;
 import java.nio.file.Path;
 import java.util.Set;
 
-// 启动参数先于容器与数据库验证，避免错误运行时或无效 profile 产生任何个人数据。
+// 启动参数先于服务与数据库验证，避免错误运行时或无效 profile 产生任何个人数据。
 record CoreOptions(
     Path dataDir,
     String token,

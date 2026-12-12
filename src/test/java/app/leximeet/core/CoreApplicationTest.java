@@ -11,24 +11,21 @@ import java.time.Clock;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.springframework.boot.SpringBootVersion;
 
-// 真实容器生命周期验证：数据库与 HTTP 监听必须由 Boot 初始化、销毁和失败回滚。
-class BootApplicationTest {
+// 从生产入口验证 HTTP、数据库锁和启动失败回滚。
+class CoreApplicationTest {
   @TempDir Path directory;
   private static final String TOKEN = "boot_test_0123456789abcdefghijklmnopqrstuvwxyz";
 
   @Test
-  void springOwnsLiveServicesAndClosingContextReleasesDatabase() throws Exception {
+  void gatewayAndDatabaseShareLifecycle() throws Exception {
     CoreOptions options = new CoreOptions(directory, TOKEN, "test", false);
     StartupTiming timing = new StartupTiming(System.nanoTime());
     int port;
     try (var context = CoreApplication.start(options, timing);
         var client = HttpClient.newHttpClient()) {
-      assertTrue(context.isActive());
-      assertNotNull(context.getBean(Database.class));
-      assertNotNull(context.getBean(LeximeetService.class));
-      port = context.getBean(CoreServer.class).port();
+      port = context.port();
+      assertThrows(StartupProblem.class, () -> new Database(directory));
       var request =
           HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/snapshot"))
               .timeout(Duration.ofSeconds(3))
@@ -37,7 +34,7 @@ class BootApplicationTest {
       var response = client.send(request, HttpResponse.BodyHandlers.ofString());
       assertEquals(200, response.statusCode());
       assertTrue(Json.MAPPER.readTree(response.body()).path("words").isEmpty());
-      assertEquals("3.5.16", SpringBootVersion.getVersion());
+      assertEquals("JDK 21", timing.snapshot().get("framework"));
       assertTrue((double) timing.snapshot().get("frameworkMs") > 0);
       assertTrue(
           (double) timing.snapshot().get("readyMs")
@@ -59,7 +56,7 @@ class BootApplicationTest {
   }
 
   @Test
-  void failedGatewayBeanCreationClosesAlreadyCreatedDatabase() throws Exception {
+  void failedGatewayCreationClosesAlreadyCreatedDatabase() throws Exception {
     CoreOptions invalid = new CoreOptions(directory, "invalid", "test", false);
     assertThrows(
         RuntimeException.class,
